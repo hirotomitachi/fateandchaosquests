@@ -17,8 +17,8 @@ import java.util.Optional;
 
 /**
  * Tekstury i uklad GUI dziennika. Wszystko mozna podmienic resourcepackiem:
- *  - tekstury: assets/fcquests/textures/gui/journal/*.png (dowolne rozmiary, nie musza byc kwadratowe)
- *  - uklad, marginesy 9-slice i kolory: assets/fcquests/journal_layout.json
+ * - tekstury: assets/fcquests/textures/gui/journal/*.png (dowolne rozmiary, nie musza byc kwadratowe)
+ * - uklad, marginesy 9-slice i kolory: assets/fcquests/journal_layout.json
  */
 public final class GuiTheme {
     public static final String[] TEXTURE_NAMES = {
@@ -32,17 +32,10 @@ public final class GuiTheme {
 
     public static final class Rect {
         public int x, y, w, h;
-
-        public Rect() {
-        }
-
+        public Rect() { }
         public Rect(int x, int y, int w, int h) {
-            this.x = x;
-            this.y = y;
-            this.w = w;
-            this.h = h;
+            this.x = x; this.y = y; this.w = w; this.h = h;
         }
-
         public boolean contains(double px, double py) {
             return px >= x && px < x + w && py >= y && py < y + h;
         }
@@ -50,17 +43,17 @@ public final class GuiTheme {
 
     /** Uklad GUI (wartosci domyslne = koncept ze szkicu). Pola brakujace w JSON zostaja domyslne. */
     public static final class Layout {
-        public int width = 400;
-        public int height = 204;
-        public Rect tabMissions = new Rect(0, 0, 133, 22);
-        public Rect tabCompleted = new Rect(135, 0, 131, 22);
-        public Rect tabNick = new Rect(267, 0, 133, 22);
-        public Rect missionList = new Rect(0, 24, 133, 180);
-        public Rect subquestList = new Rect(135, 47, 131, 94);
-        public Rect description = new Rect(267, 24, 133, 157);
-        public Rect button = new Rect(267, 183, 133, 21);
-        public int rowHeight = 22;
-        public int subRowHeight = 20;
+        public int width = 352;
+        public int height = 196;
+        public Rect tabMissions = new Rect(8, 22, 112, 18);
+        public Rect tabCompleted = new Rect(122, 22, 112, 18);
+        public Rect tabNick = new Rect(236, 22, 112, 18);
+        public Rect missionList = new Rect(8, 46, 112, 140);
+        public Rect subquestList = new Rect(122, 46, 112, 140);
+        public Rect description = new Rect(236, 46, 112, 140);
+        public Rect button = new Rect(236, 174, 112, 18);
+        public int rowHeight = 20;
+        public int subRowHeight = 18;
         public int iconSlotWidth = 20;
         public int levelColumnWidth = 18;
         public int scrollbarWidth = 6;
@@ -85,22 +78,21 @@ public final class GuiTheme {
         DEFAULT_BORDERS.put("scroll_thumb", new int[]{1, 1, 1, 1});
 
         DEFAULT_COLORS.put("tabActiveText", 0xFFFFFF);
-        DEFAULT_COLORS.put("tabInactiveText", 0x000000);
-        DEFAULT_COLORS.put("tabStaticText", 0x000000);
-        DEFAULT_COLORS.put("rowText", 0x000000);
+        DEFAULT_COLORS.put("tabInactiveText", 0xFFFFFF);
+        DEFAULT_COLORS.put("tabStaticText", 0xFFFFFF);
+        DEFAULT_COLORS.put("rowText", 0xFFFFFF);
         DEFAULT_COLORS.put("rowSelectedText", 0xFFFFFF);
-        DEFAULT_COLORS.put("subquestText", 0x000000);
-        DEFAULT_COLORS.put("descriptionText", 0x1A1A1A);
+        DEFAULT_COLORS.put("subquestText", 0xFFFFFF);
+        DEFAULT_COLORS.put("descriptionText", 0xFFFFFF);
         DEFAULT_COLORS.put("buttonText", 0xFFFFFF);
-        DEFAULT_COLORS.put("buttonDisabledText", 0xAAAAAA);
-        DEFAULT_COLORS.put("emptyText", 0x555555);
+        DEFAULT_COLORS.put("buttonDisabledText", 0xFFFFFF);
+        DEFAULT_COLORS.put("emptyText", 0xFFFFFF);
     }
 
     private static final Map<String, Tex> TEX = new HashMap<>();
     public static volatile Layout layout = new Layout();
 
-    private GuiTheme() {
-    }
+    private GuiTheme() { }
 
     public static void reload(ResourceManager rm) {
         Layout loaded = new Layout();
@@ -129,7 +121,8 @@ public final class GuiTheme {
                 if (res.isEmpty()) {
                     continue;
                 }
-                try (InputStream in = res.get().open(); NativeImage img = NativeImage.read(in)) {
+                try (InputStream in = res.get().open();
+                     NativeImage img = NativeImage.read(in)) {
                     Tex t = new Tex();
                     t.loc = loc;
                     t.w = img.getWidth();
@@ -139,10 +132,7 @@ public final class GuiTheme {
                         b = DEFAULT_BORDERS.get(name);
                     }
                     if (b != null && b.length == 4) {
-                        t.bl = b[0];
-                        t.bt = b[1];
-                        t.br = b[2];
-                        t.bb = b[3];
+                        t.bl = b[0]; t.bt = b[1]; t.br = b[2]; t.bb = b[3];
                     }
                     newTex.put(name, t);
                 }
@@ -184,14 +174,12 @@ public final class GuiTheme {
                 String t = s.startsWith("#") ? s.substring(1) : s;
                 return Integer.parseInt(t, 16) & 0xFFFFFF;
             } catch (NumberFormatException ignored) {
-                // spadamy do domyslnego
             }
         }
         Integer def = DEFAULT_COLORS.get(name);
-        return def != null ? def : 0x000000;
+        return def != null ? def : 0xFFFFFF;
     }
 
-    /** Rysuje teksture o nazwie name rozciagnieta na (x,y,w,h) metoda 9-slice. Gdy brak tekstury - prosty prostokat. */
     public static void draw(GuiGraphics g, String name, int x, int y, int w, int h) {
         if (w <= 0 || h <= 0) {
             return;
@@ -209,21 +197,19 @@ public final class GuiTheme {
         }
         int cw = w - bl - br, ch = h - bt - bb;
         int sw = t.w - bl - br, sh = t.h - bt - bb;
-
         piece(g, t, x, y, bl, bt, 0, 0, bl, bt);
         piece(g, t, x + bl, y, cw, bt, bl, 0, sw, bt);
         piece(g, t, x + bl + cw, y, br, bt, t.w - br, 0, br, bt);
-
         piece(g, t, x, y + bt, bl, ch, 0, bt, bl, sh);
         piece(g, t, x + bl, y + bt, cw, ch, bl, bt, sw, sh);
         piece(g, t, x + bl + cw, y + bt, br, ch, t.w - br, bt, br, sh);
-
         piece(g, t, x, y + bt + ch, bl, bb, 0, t.h - bb, bl, bb);
         piece(g, t, x + bl, y + bt + ch, cw, bb, bl, t.h - bb, sw, bb);
         piece(g, t, x + bl + cw, y + bt + ch, br, bb, t.w - br, t.h - bb, br, bb);
     }
 
-    private static void piece(GuiGraphics g, Tex t, int dx, int dy, int dw, int dh, int sx, int sy, int sw, int sh) {
+    private static void piece(GuiGraphics g, Tex t, int dx, int dy, int dw, int dh,
+                              int sx, int sy, int sw, int sh) {
         if (dw <= 0 || dh <= 0 || sw <= 0 || sh <= 0) {
             return;
         }
@@ -231,10 +217,14 @@ public final class GuiTheme {
     }
 
     private static void fallback(GuiGraphics g, String name, int x, int y, int w, int h) {
-        boolean dark = name.equals("tab_active") || name.equals("row_selected") || name.equals("icon_slot_selected")
-                || name.equals("button") || name.equals("scroll_thumb");
-        int fill = dark ? 0xFF000000 : (name.equals("button_disabled") ? 0xFF888888 : (name.equals("button_hover") ? 0xFF333333
-                : (name.equals("scroll_track") ? 0xFFBBBBBB : (name.equals("row_hover") ? 0xFFDDDDDD
+        boolean dark = name.equals("tab_active") || name.equals("row_selected")
+                || name.equals("icon_slot_selected") || name.equals("button")
+                || name.equals("scroll_thumb");
+        int fill = dark ? 0xFF000000
+                : (name.equals("button_disabled") ? 0xFF888888
+                : (name.equals("button_hover") ? 0xFF333333
+                : (name.equals("scroll_track") ? 0xFFBBBBBB
+                : (name.equals("row_hover") ? 0xFFDDDDDD
                 : (name.equals("row_viewed") || name.equals("icon_slot_viewed") ? 0xFFB0B0B0 : 0xFFFFFFFF)))));
         int border = 0xFF000000;
         g.fill(x, y, x + w, y + h, border);
