@@ -1,24 +1,20 @@
 {
-  "width": 400,
-  "height": 204,
-
-  "tabMissions":   { "x": 0,   "y": 0,   "w": 133, "h": 22 },
-  "tabCompleted":  { "x": 135, "y": 0,   "w": 131, "h": 22 },
-  "tabNick":       { "x": 267, "y": 0,   "w": 133, "h": 22 },
-
-  "missionList":   { "x": 0,   "y": 24,  "w": 133, "h": 180 },
-  "subquestList":  { "x": 135, "y": 47,  "w": 131, "h": 94 },
-  "description":   { "x": 267, "y": 24,  "w": 133, "h": 157 },
-  "button":        { "x": 267, "y": 183, "w": 133, "h": 21 },
-
-  "rowHeight": 22,
-  "subRowHeight": 20,
+  "width": 352,
+  "height": 196,
+  "tabMissions": { "x": 8, "y": 22, "w": 112, "h": 18 },
+  "tabCompleted": { "x": 122, "y": 22, "w": 112, "h": 18 },
+  "tabNick": { "x": 236, "y": 22, "w": 112, "h": 18 },
+  "missionList": { "x": 8, "y": 46, "w": 112, "h": 140 },
+  "subquestList": { "x": 122, "y": 46, "w": 112, "h": 140 },
+  "description": { "x": 236, "y": 46, "w": 112, "h": 140 },
+  "button": { "x": 236, "y": 174, "w": 112, "h": 18 },
+  "rowHeight": 20,
+  "subRowHeight": 18,
   "iconSlotWidth": 20,
   "levelColumnWidth": 18,
   "scrollbarWidth": 6,
   "scrollbarGap": 2,
   "textPadding": 4,
-
   "borders": {
     "frame": [3, 3, 3, 3],
     "tab_active": [2, 2, 2, 2],
@@ -40,17 +36,16 @@
     "button_hover": [2, 2, 2, 2],
     "button_disabled": [2, 2, 2, 2]
   },
-
   "colors": {
     "tabActiveText": "#FFFFFF",
-    "tabInactiveText": "#000000",
-    "tabStaticText": "#000000",
-    "rowText": "#000000",
+    "tabInactiveText": "#FFFFFF",
+    "tabStaticText": "#FFFFFF",
+    "rowText": "#FFFFFF",
     "rowSelectedText": "#FFFFFF",
-    "subquestText": "#000000",
-    "descriptionText": "#1A1A1A",
+    "subquestText": "#FFFFFF",
+    "descriptionText": "#FFFFFF",
     "buttonText": "#FFFFFF",
-    "buttonDisabledText": "#AAAAAA",
-    "emptyText": "#555555"
+    "buttonDisabledText": "#FFFFFF",
+    "emptyText": "#FFFFFF"
   }
 }
