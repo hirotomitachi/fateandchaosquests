@@ -1,0 +1,31 @@
+{
+  "id": "zaginiony_mlot",
+  "title": "Zaginiony młot",
+  "recommendedLevel": 5,
+  "icon": "minecraft:iron_sword",
+  "description": [
+    "Kowal prosi o odnalezienie młota zgubionego w wiosce Krwawe Bagna."
+  ],
+
+  "startQuest": "0000000000000001",
+
+  "clearMarkerOnArrival": true,
+  "keepOthersHiddenWithoutMarker": true,
+
+  "subquests": [
+    {
+      "ftbQuest": "0000000000000002",
+      "title": "Przybądź do miasta X",
+      "description": [ "Udaj się do miasta X." ],
+      "marker": { "pos": [120, 64, -340], "dim": "minecraft:overworld" },
+      "arrivalRadius": 30
+    },
+    {
+      "ftbQuest": "0000000000000003",
+      "title": "Przybądź do miasta Y",
+      "descriptionSource": "ftb",
+      "marker": { "pos": [800, 70, 12], "dim": "minecraft:overworld" },
+      "clearMarkerOnArrival": false
+    }
+  ]
+}

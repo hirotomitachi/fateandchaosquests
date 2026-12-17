@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "talked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [ "talked" ]
+  ]
+}

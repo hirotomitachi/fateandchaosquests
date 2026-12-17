@@ -1,0 +1,14 @@
+{
+  "key.fcquests.open": "Otwórz questy",
+  "key.categories.fcquests": "Fate & Chaos: Quests",
+  "gui.fcquests.tab.missions": "QUESTY",
+  "gui.fcquests.tab.completed": "UKOŃCZONE",
+  "gui.fcquests.track": "ŚLEDŹ",
+  "gui.fcquests.untrack": "ODZNACZ",
+  "gui.fcquests.empty": "Brak questów.",
+  "gui.fcquests.loading": "Ładowanie danych questów...",
+  "command.fcquests.reloaded": "Fate & Chaos: Quests - przeładowano questy (użyteczne: %s).",
+  "command.fcquests.valid": "Fate & Chaos: Quests - nie znaleziono problemów.",
+  "command.fcquests.problems": "Fate & Chaos: Quests - problemów: %s",
+  "command.fcquests.here": "Fragment markera (kliknij, aby skopiować):"
+}

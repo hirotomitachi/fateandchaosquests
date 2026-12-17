@@ -1,0 +1,14 @@
+{
+  "key.fcquests.open": "Open quests",
+  "key.categories.fcquests": "Fate & Chaos: Quests",
+  "gui.fcquests.tab.missions": "QUESTS",
+  "gui.fcquests.tab.completed": "COMPLETED",
+  "gui.fcquests.track": "TRACK",
+  "gui.fcquests.untrack": "UNTRACK",
+  "gui.fcquests.empty": "No quests yet.",
+  "gui.fcquests.loading": "Quest data is loading...",
+  "command.fcquests.reloaded": "Fate & Chaos: Quests - quests reloaded (%s usable).",
+  "command.fcquests.valid": "Fate & Chaos: Quests - no problems found.",
+  "command.fcquests.problems": "Fate & Chaos: Quests - %s problem(s):",
+  "command.fcquests.here": "Marker snippet (click to copy):"
+}

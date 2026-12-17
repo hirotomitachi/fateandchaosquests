@@ -1,0 +1,56 @@
+{
+  "width": 400,
+  "height": 204,
+
+  "tabMissions":   { "x": 0,   "y": 0,   "w": 133, "h": 22 },
+  "tabCompleted":  { "x": 135, "y": 0,   "w": 131, "h": 22 },
+  "tabNick":       { "x": 267, "y": 0,   "w": 133, "h": 22 },
+
+  "missionList":   { "x": 0,   "y": 24,  "w": 133, "h": 180 },
+  "subquestList":  { "x": 135, "y": 47,  "w": 131, "h": 94 },
+  "description":   { "x": 267, "y": 24,  "w": 133, "h": 157 },
+  "button":        { "x": 267, "y": 183, "w": 133, "h": 21 },
+
+  "rowHeight": 22,
+  "subRowHeight": 20,
+  "iconSlotWidth": 20,
+  "levelColumnWidth": 18,
+  "scrollbarWidth": 6,
+  "scrollbarGap": 2,
+  "textPadding": 4,
+
+  "borders": {
+    "frame": [3, 3, 3, 3],
+    "tab_active": [2, 2, 2, 2],
+    "tab_inactive": [2, 2, 2, 2],
+    "tab_static": [2, 2, 2, 2],
+    "row": [2, 2, 2, 2],
+    "row_hover": [2, 2, 2, 2],
+    "row_viewed": [2, 2, 2, 2],
+    "row_selected": [2, 2, 2, 2],
+    "icon_slot": [2, 2, 2, 2],
+    "icon_slot_viewed": [2, 2, 2, 2],
+    "icon_slot_selected": [2, 2, 2, 2],
+    "subquest_row": [2, 2, 2, 2],
+    "panel_subquests": [2, 2, 2, 2],
+    "panel_description": [2, 2, 2, 2],
+    "scroll_track": [1, 1, 1, 1],
+    "scroll_thumb": [1, 1, 1, 1],
+    "button": [2, 2, 2, 2],
+    "button_hover": [2, 2, 2, 2],
+    "button_disabled": [2, 2, 2, 2]
+  },
+
+  "colors": {
+    "tabActiveText": "#FFFFFF",
+    "tabInactiveText": "#000000",
+    "tabStaticText": "#000000",
+    "rowText": "#000000",
+    "rowSelectedText": "#FFFFFF",
+    "subquestText": "#000000",
+    "descriptionText": "#1A1A1A",
+    "buttonText": "#FFFFFF",
+    "buttonDisabledText": "#AAAAAA",
+    "emptyText": "#555555"
+  }
+}

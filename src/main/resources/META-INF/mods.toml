@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ftbquests"
+    mandatory=true
+    versionRange="[2001.4.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Xaero - opcjonalnie. Bez nich dziennik dziala, ale bez znacznikow na mapie.
+[[dependencies.${mod_id}]]
+    modId="xaerominimap"
+    mandatory=false
+    versionRange="[26.0.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="xaeroworldmap"
+    mandatory=false
+    versionRange="[1.40.0,)"
+    ordering="AFTER"
+    side="CLIENT"
